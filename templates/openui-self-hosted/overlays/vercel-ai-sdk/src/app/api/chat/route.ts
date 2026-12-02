@@ -1,4 +1,5 @@
 import librarySpec from "@/generated/spec.json";
+import { chatProvider } from "@/lib/provider";
 import { getWeather, WEATHER_TOOL_DESCRIPTION } from "@/lib/tools/get-weather";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateSystemPrompt } from "@openuidev/lang-core";
@@ -18,10 +19,8 @@ const { promptOptions, ...library } = librarySpec;
 
 export const runtime = "nodejs";
 
-const openai = createOpenAI({
-  baseURL: process.env.OPENAI_BASE_URL,
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const provider = chatProvider();
+const openai = createOpenAI({ baseURL: provider.baseURL, apiKey: provider.apiKey });
 
 const tools = {
   get_weather: tool({
@@ -40,7 +39,7 @@ export async function POST(req: Request) {
   }
 
   const result = streamText({
-    model: openai.chat(process.env.OPENAI_MODEL ?? "gpt-5.2"),
+    model: openai.chat(provider.model),
     system: generateSystemPrompt({ library, promptOptions }),
     messages: await convertToModelMessages(payload.messages),
     tools,

@@ -6,7 +6,9 @@ This project is built with [OpenUI](https://www.openui.com). Before changing it,
 
 ## Setup
 
-Create `.env.local` with your OpenAI credentials:
+For the LangGraph or Vercel AI SDK backend, point `.env.local` at your APIPlan pool. Set all three server-side variables: `APIPLAN_BASE_URL` (the HTTPS pool API base ending in `/v1`), `APIPLAN_API_KEY` (an inference-only key), and `APIPLAN_MODEL` (an ID advertised by `GET /v1/models`). Never prefix a credential with `NEXT_PUBLIC_`. Keep `.env.local` out of Git. The selected model must support streaming and tools for the chat example. Do not use the Eve overlay for this configuration.
+
+Alternatively, for OpenAI, leave the `APIPLAN_*` variables unset and create `.env.local` with your OpenAI credentials:
 
 ```bash
 OPENAI_API_KEY=...

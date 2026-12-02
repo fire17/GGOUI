@@ -4,6 +4,7 @@ import { generateSystemPrompt } from "@openuidev/lang-core";
 import { createAgent } from "langchain";
 import { z } from "zod";
 import librarySpec from "./generated/spec.json";
+import { chatProvider } from "./lib/provider";
 import { getWeather, WEATHER_TOOL_DESCRIPTION } from "./lib/tools/get-weather";
 
 // The generated spec carries the library and its prompt options; generateSystemPrompt takes them separately.
@@ -21,11 +22,13 @@ const getWeatherTool = tool(
   },
 );
 
+const provider = chatProvider();
 const model = new ChatOpenAI({
-  model: process.env.OPENAI_MODEL ?? "gpt-5.2",
+  model: provider.model,
+  apiKey: provider.apiKey,
   streaming: true,
   useResponsesApi: false,
-  configuration: process.env.OPENAI_BASE_URL ? { baseURL: process.env.OPENAI_BASE_URL } : undefined,
+  configuration: provider.baseURL ? { baseURL: provider.baseURL } : undefined,
 });
 
 /**

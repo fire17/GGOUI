@@ -1,0 +1,9 @@
+root = Stack([header, metrics, chart])
+header = CardHeader("Q4 Revenue", "Grouped by product, USD thousands")
+metrics = Stack([totalA, totalB], "row", "m")
+totalA = Card([TextContent("Product A", "small"), TextContent("450", "large-heavy")], "sunk")
+totalB = Card([TextContent("Product B", "small"), TextContent("340", "large-heavy")], "sunk")
+chart = BarChart(labels, [s1, s2], "grouped", "Month", "Revenue")
+labels = ["Oct", "Nov", "Dec"]
+s1 = Series("Product A", [120, 150, 180])
+s2 = Series("Product B", [90, 110, 140])

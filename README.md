@@ -1,3 +1,7 @@
+# GGOUI
+
+GGOUI is a fork of [OpenUI](https://github.com/thesysdev/openui) for generating UI through an APIPlan model pool. Use the [standalone integration](integrations/apiplan/) to generate OpenUI source in one request, without starting a chat session. To use the same pool with a chat frontend, see the [self-hosted template](templates/openui-self-hosted/README.md).
+
 <div align="center">
 
 <a href="https://www.openui.com" target="_blank" rel="noopener noreferrer">
